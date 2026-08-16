@@ -1,0 +1,385 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at 15% 10%,
+            rgba(255, 255, 255, 0.12),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 85% 35%,
+            rgba(190, 150, 255, 0.18),
+            transparent 30%
+        ),
+        linear-gradient(
+            145deg,
+            #6952a5 0%,
+            #765db5 50%,
+            #5e4897 100%
+        );
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    color: #ffffff;
+
+    overflow-x: hidden;
+}
+
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container {
+    width: 100%;
+    max-width: 600px;
+
+    margin: 0 auto;
+
+    padding: 45px 22px 40px;
+
+    text-align: center;
+
+    position: relative;
+}
+
+
+/* =========================
+   PROFILE
+========================= */
+
+.profile {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+}
+
+
+.profile-image {
+    width: 150px;
+    height: 150px;
+
+    border-radius: 50%;
+
+    overflow: hidden;
+
+    background: #222;
+
+    border: 4px solid rgba(255, 255, 255, 0.9);
+
+    box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.08), 0 12px 30px rgba(25, 12, 60, 0.35);
+}
+
+
+.profile-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+}
+
+
+.profile h1 {
+    margin-top: 22px;
+
+    font-size: 32px;
+
+    font-weight: 500;
+
+    letter-spacing: 1px;
+}
+
+
+.bio {
+    max-width: 480px;
+
+    margin-top: 12px;
+
+    font-size: 18px;
+
+    line-height: 1.55;
+
+    font-weight: 600;
+}
+
+
+/* =========================
+   LINKS
+========================= */
+
+.links {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 22px;
+
+    margin-top: 40px;
+}
+
+
+.link-card {
+    position: relative;
+
+    width: 100%;
+
+    min-height: 82px;
+
+    padding: 10px 55px 10px 12px;
+
+    background: #ffffff;
+
+    border: 3px solid #000000;
+
+    border-radius: 45px;
+
+    box-shadow: 7px 8px 0 #000000;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-decoration: none;
+
+    color: #29254B;
+
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+
+.link-card:hover {
+    transform: translateY(-2px);
+
+    box-shadow: 9px 10px 0 #000000;
+}
+
+
+.link-card:active {
+    transform: translate(5px, 6px);
+
+    box-shadow: 2px 2px 0 #000000;
+}
+
+
+.link-card img {
+    position: absolute;
+
+    left: 10px;
+
+    width: 58px;
+    height: 58px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+}
+
+
+.link-card span {
+    font-size: 19px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.5px;
+}
+
+
+.more {
+    position: absolute;
+
+    right: 18px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: #8D8D9B;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 27px;
+
+    line-height: 1;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 480px) {
+
+    .container {
+        padding: 35px 18px 35px;
+    }
+
+
+    .profile-image {
+        width: 140px;
+        height: 140px;
+    }
+
+
+    .profile h1 {
+        font-size: 28px;
+    }
+
+
+    .bio {
+        font-size: 16px;
+    }
+
+
+    .link-card {
+        min-height: 76px;
+
+        border-radius: 40px;
+
+        box-shadow: 6px 7px 0 #000000;
+    }
+
+
+    .link-card img {
+        width: 54px;
+        height: 54px;
+    }
+
+
+    .link-card span {
+        font-size: 17px;
+    }
+
+}
+
+
+/* =========================
+   AREL ENTRY ANIMATION
+========================= */
+
+@keyframes arelFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Profile */
+
+.profile {
+    animation: arelFadeUp 0.7s ease-out both;
+}
+
+
+/* Social */
+
+.social {
+    animation: arelFadeUp 0.7s ease-out 0.15s both;
+}
+
+
+/* Links */
+
+.link-card {
+    animation: arelFadeUp 0.6s ease-out both;
+}
+
+
+.link-card:nth-child(1) {
+    animation-delay: 0.25s;
+}
+
+.link-card:nth-child(2) {
+    animation-delay: 0.35s;
+}
+
+.link-card:nth-child(3) {
+    animation-delay: 0.45s;
+}
+
+.link-card:nth-child(4) {
+    animation-delay: 0.55s;
+}
+
+
+/* =========================
+   MOBILE OPTIMIZATION
+========================= */
+
+@media (max-width: 480px) {
+
+    .container {
+        width: 100%;
+        padding: 30px 16px 40px;
+    }
+
+    .profile-image {
+        width: 125px;
+        height: 125px;
+    }
+
+    .profile h1 {
+        margin-top: 16px;
+        font-size: 27px;
+    }
+
+    .bio {
+        max-width: 330px;
+        margin-top: 10px;
+        font-size: 15px;
+        line-height: 1.5;
+    }
+
+    .social {
+        margin-top: 18px;
+        margin-bottom: 28px;
+    }
+
+    .links {
+        gap: 16px;
+        margin-top: 25px;
+    }
+
+    .link-card {
+        min-height: 70px;
+        padding-left: 75px;
+        padding-right: 48px;
+        border-radius: 20px;
+    }
+
+    .link-card img {
+        width: 48px;
+        height: 48px;
+        left: 10px;
+        border-radius: 14px;
+    }
+
+    .link-card span {
+        font-size: 16px;
+    }
+
+    .more {
+        right: 15px;
+        font-size: 22px;
+    }
+}
